@@ -1,0 +1,8 @@
+{
+  "name": "payload-investigation-poc",
+  "version": "0.1.0",
+  "description": "One skill (poc-mslearn-research) plus its Microsoft Learn MCP server (poc-mslearn). Resource-agnostic: no cluster names, no App Insights IDs, no placeholders.",
+  "author": {
+    "name": "Payload Processing"
+  }
+}

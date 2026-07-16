@@ -1,0 +1,14 @@
+{
+  "name": "payload-sre-poc",
+  "owner": {
+    "name": "Payload Processing"
+  },
+  "plugins": [
+    {
+      "name": "payload-investigation-poc",
+      "source": "./plugins/payload-investigation-poc",
+      "description": "POC: a single, self-contained SRE Agent skill (Microsoft Learn research) to validate the plugin install + MCP-from-plugin path.",
+      "version": "0.1.0"
+    }
+  ]
+}
