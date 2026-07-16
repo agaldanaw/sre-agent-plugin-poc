@@ -1,7 +1,7 @@
 {
   "name": "payload-investigation-poc",
   "version": "0.1.0",
-  "description": "One skill (poc-mslearn-research) plus its Microsoft Learn MCP server (poc-mslearn). Resource-agnostic: no cluster names, no App Insights IDs, no placeholders.",
+  "description": "Two skills-only artifacts: poc-mslearn-research (Microsoft Learn research) and poc-initial-investigation (generic, read-only investigation). Connector-agnostic: no MCP declaration, no cluster/App Insights names, no placeholders.",
   "author": {
     "name": "Payload Processing"
   }

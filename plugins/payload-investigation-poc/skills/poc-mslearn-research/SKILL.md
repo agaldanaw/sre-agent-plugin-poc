@@ -1,14 +1,11 @@
 ---
 name: poc-mslearn-research
 description: "Read-only Microsoft Learn research: look up documentation, configuration guidance, and how-to references for a product/error scenario, and return documentation-grounded findings with links."
-tools:
-  - poc-mslearn_microsoft_docs_search
-  - poc-mslearn_microsoft_docs_fetch
 ---
 
 # Microsoft Learn Research (POC)
 
-Self-contained POC skill. It has **no** resource-specific values (no cluster names, no App Insights IDs, no `{{placeholders}}`) — it only uses the Microsoft Learn MCP server declared in this plugin's `.mcp.json`. That makes it the cleanest artifact for validating the plugin install + MCP path.
+Connector-agnostic POC skill. It has **no** resource-specific values (no cluster names, no App Insights IDs, no `{{placeholders}}`) and **no hardcoded connector-name tools** — it relies on whatever Microsoft Learn MCP connector the agent already has (e.g. `MSFTLearnMCP`). That makes it a clean test of skill-only distribution via a plugin.
 
 ## Goal
 Given a product/error scenario, search Microsoft Learn and return documentation-grounded links and guidance.
@@ -23,7 +20,7 @@ Product type, exact error text, error code / HTTP status, failing operation, imp
 
 ## Flow
 1. Form a narrow query from product type + the most specific fact (exact error text or code). Broaden only if nothing relevant returns.
-2. Call `poc-mslearn_microsoft_docs_search`; open the most relevant result with `poc-mslearn_microsoft_docs_fetch`.
+2. Use the agent's Microsoft Learn documentation tools to search, then open the most relevant result. Do not assume a specific connector name — use whichever Learn MCP tools the agent exposes.
 3. Keep only results that match the observed product type and scenario.
 
 ## Output

@@ -7,7 +7,7 @@
     {
       "name": "payload-investigation-poc",
       "source": "./plugins/payload-investigation-poc",
-      "description": "POC: a single, self-contained SRE Agent skill (Microsoft Learn research) to validate the plugin install + MCP-from-plugin path.",
+      "description": "POC: skills-only SRE Agent plugin (Learn research + generic read-only investigation) to validate skill distribution via a plugin. Connectors are set up per-agent, not by the plugin.",
       "version": "0.1.0"
     }
   ]
