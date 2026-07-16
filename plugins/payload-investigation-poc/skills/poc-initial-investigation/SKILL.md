@@ -1,38 +1,26 @@
 ---
 name: poc-initial-investigation
-description: "Generic, read-only investigation skill: gather evidence and query the agent's connected telemetry (Application Insights / Kusto) by connector, then return a findings summary. Investigation only — takes no incident actions. No service-specific names, no placeholders."
+description: "Read-only investigation: gather evidence from the available telemetry and data sources, analyze it, and return a findings summary. Takes no actions."
 ---
 
-# Investigation (Generic POC)
+# Investigation
 
-A **generic, placeholder-free, connector-agnostic** investigation skill, derived from the real `initial-investigation` skill with every `{{...}}` token and service-specific name removed. It exists to test whether a fully generic skill delivered by a plugin can investigate using only the agent's connected telemetry.
+Investigate a reported problem and return a clear findings summary. This is a read-only investigation — gather and analyze evidence only. Do not acknowledge, mitigate, resolve, transfer, assign, post messages, create pull requests or work items, or change anything.
 
-**This skill only investigates.** It never acknowledges, mitigates, resolves, transfers, assigns, or posts anything, and it never mutates an Azure resource. Its only output is a findings summary.
+## Steps
+1. Establish the problem. Identify what is failing, when it started, the affected operation or component, and any correlation identifiers, status codes, timestamps, and error messages available in the context.
+2. Gather evidence. Use the available telemetry and data sources to trace the failure: find the failing operations, their dependencies, related errors, and the affected time window. Check what data is available before querying, and prefer identifiers already present in the context.
+3. Assess impact. Determine how many entities or requests are affected and whether the failure is isolated or widespread, using observed data only.
+4. Determine the likely origin. Identify where the failure begins and the most probable cause, or state clearly what remains uncertain.
 
-## Scope (strict)
-- **Read-only.** Do NOT acknowledge, mitigate, resolve, transfer, or assign incidents. Do NOT post discussion entries or Teams messages. Do NOT create PRs or work items. Do NOT change any Azure resource.
-- Only gather evidence, analyze it, and report findings.
-
-## Flow
-1. **Evidence extraction.** From the alert / provided context, extract: correlation IDs (e.g., `operation_Id`), resultCodes, URLs, timestamps, durations, aggregated metrics (Total / Failure / Success / AggregatedValue), the target or dependency name, and the alert query. Treat this as the seed evidence set; do not re-query to rediscover alert-provided data.
-2. **Telemetry investigation using the agent's connected sources.**
-   - Use the **connected Application Insights** via the agent's App Insights tools — do not assume a specific resource name.
-   - If a **Kusto connector** is configured, use it to resolve identifiers; discover tables / columns with the connector's list / schema tools before querying — do not assume table names.
-   - Run independent queries in one batch using the extracted correlation IDs.
-3. **Impact assessment.** Count entities with at least one failure and zero successes for the same operation and time window.
-4. Return the findings summary.
-
-## Output (findings only)
-- Symptoms and current impact
-- Evidence (IDs + metrics)
-- Telemetry findings: which sources / tables were checked and what was found in each
-- Likely root-cause origin, or explicit uncertainty
-- Observed dependency / ownership clues
-
-Do **not** include recommended incident actions, assignments, or mitigations — findings only.
+## Findings
+Return:
+- What is failing and the current impact
+- Evidence gathered, with specific identifiers and values where available
+- Where the failure originates, or explicit uncertainty
+- Any dependency or ownership clues observed
 
 ## Rules
-- Reference telemetry **by connector**, never by a hardcoded cluster, database, or App Insights name.
-- Post only observed data. Do not fabricate or infer telemetry.
-- State clearly when an expected field or source is unavailable.
-- Investigation only — take no incident actions.
+- Report only observed data; do not fabricate or infer.
+- State clearly when expected data is unavailable.
+- Investigation only — take no actions.
