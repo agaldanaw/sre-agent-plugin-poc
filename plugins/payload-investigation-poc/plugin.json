@@ -1,7 +1,7 @@
 {
   "name": "payload-investigation-poc",
   "version": "0.1.0",
-  "description": "Two skills-only artifacts: poc-mslearn-research (Microsoft Learn research) and poc-initial-investigation (generic, read-only investigation). Connector-agnostic: no MCP declaration, no cluster/App Insights names, no placeholders.",
+  "description": "Three skills-only artifacts: poc-mslearn-research (Microsoft Learn research), poc-initial-investigation (generic, read-only investigation), and poc-signal-triage (generic, read-only triage/classification authored as a multi-file skill with contexts/ + references/ subfolders to test plugin packaging of nested skill files). Connector-agnostic: no MCP declaration, no cluster/App Insights names, no placeholders.",
   "author": {
     "name": "Payload Processing"
   }
